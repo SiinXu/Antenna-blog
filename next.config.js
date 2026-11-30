@@ -81,6 +81,10 @@ function scanSubdirectories(directory) {
  */
 
 const nextConfig = {
+  // Next's font optimizer rewrites media=print Google Fonts links into a
+  // render-blocking stylesheet and strips the print href. We load a subset
+  // from _document with a real onload swap instead.
+  optimizeFonts: false,
   eslint: {
     ignoreDuringBuilds: true
   },

@@ -13,16 +13,33 @@ import { useRouter } from 'next/router'
 import { useCallback, useMemo } from 'react'
 import { getQueryParam } from '../lib/utils'
 
-// 各种扩展插件 这个要阻塞引入
 import BLOG from '@/blog.config'
-import ExternalPlugins from '@/components/ExternalPlugins'
+import DeferredFonts from '@/components/DeferredFonts'
+import { GlobalStyle } from '@/components/GlobalStyle'
 import SEO from '@/components/SEO'
-import { zhCN } from '@clerk/localizations'
 import dynamic from 'next/dynamic'
-// import { ClerkProvider } from '@clerk/nextjs'
-const ClerkProvider = dynamic(() =>
-  import('@clerk/nextjs').then(m => m.ClerkProvider)
-)
+
+// Plugin boot (Coze, comments counters, analytics wrappers, AOS, …) is not
+// needed to paint the first view. Load it after the main bundle.
+const ExternalPlugins = dynamic(() => import('@/components/ExternalPlugins'), {
+  ssr: false
+})
+
+// Clerk + its localization pack are large; only load them when configured.
+const enableClerk = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+const ClerkProvider = enableClerk
+  ? dynamic(() =>
+      Promise.all([
+        import('@clerk/nextjs'),
+        import('@clerk/localizations')
+      ]).then(([{ ClerkProvider: Provider }, { zhCN }]) => {
+        const ClerkWithLocale = ({ children }) => (
+          <Provider localization={zhCN}>{children}</Provider>
+        )
+        return ClerkWithLocale
+      })
+    )
+  : ({ children }) => children
 
 /**
  * App挂载DOM 入口文件
@@ -51,25 +68,18 @@ const MyApp = ({ Component, pageProps }) => {
     [theme]
   )
 
-  const enableClerk = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   const content = (
     <GlobalContextProvider {...pageProps}>
       <GLayout {...pageProps}>
         <SEO {...pageProps} />
         <Component {...pageProps} />
       </GLayout>
+      <GlobalStyle />
+      <DeferredFonts />
       <ExternalPlugins {...pageProps} />
     </GlobalContextProvider>
   )
-  return (
-    <>
-      {enableClerk ? (
-        <ClerkProvider localization={zhCN}>{content}</ClerkProvider>
-      ) : (
-        content
-      )}
-    </>
-  )
+  return <ClerkProvider>{content}</ClerkProvider>
 }
 
 export default MyApp
