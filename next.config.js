@@ -175,6 +175,24 @@ const nextConfig = {
     : async () => {
         return [
           {
+            source: '/media/:path*',
+            headers: [
+              {
+                key: 'Cache-Control',
+                value: 'public, max-age=31536000, immutable'
+              }
+            ]
+          },
+          {
+            source: '/fa/:path*',
+            headers: [
+              {
+                key: 'Cache-Control',
+                value: 'public, max-age=31536000, immutable'
+              }
+            ]
+          },
+          {
             source: '/:path*{/}?',
             headers: [
               { key: 'Access-Control-Allow-Credentials', value: 'true' },
