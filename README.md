@@ -1,118 +1,55 @@
-# Antenna - 智能内容营销平台
+# Antenna
 
-![Antenna Banner](https://antenna.incidental.site/banner.png)
+<p align="center">
+  <img src=".github/readme/banner.webp" alt="Antenna homepage hero" width="100%">
+</p>
 
-> 本项目基于 [NotionNext](https://github.com/tangly1024/NotionNext) 开发，感谢 [tangly1024](https://tangly1024.com) 提供的优秀开源项目。
+<p align="center">
+  [![Live](https://img.shields.io/badge/live-antenna.incidental.site-2f4f3e?style=flat-square)](https://antenna.incidental.site/)
+  ![Updates](https://img.shields.io/badge/updates-from_Notion-5a4a32?style=flat-square)
+  [![License](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)
+</p>
 
-Antenna 是一个基于 Next.js 和 Notion 的智能内容营销平台，致力于为创作者和企业提供一站式的内容营销解决方案。
+The Antenna publication: a Notion-backed site for Antenna stories and updates, built on the open-source NotionNext project.
 
-## 🎉 特别致谢
+**Live site:** [https://antenna.incidental.site/](https://antenna.incidental.site/)
 
-- [NotionNext](https://github.com/tangly1024/NotionNext) - 一个使用 NextJS + Notion API 实现的，支持多种部署方案的静态博客，无需服务器、零门槛搭建网站，为创作者提供优秀的写作体验。
-- [tangly1024](https://tangly1024.com) - NotionNext 的作者，提供了优秀的开源项目和持续的维护支持。
 
-## ✨ 特色功能
+## Screenshots
 
-- 🎯 **内容营销工具集**
-  - 社交媒体卡片自动生成
-  - 智能文案优化建议
-  - SEO 内容分析
-  - 多平台一键发布
+<p align="center">
+  <img src=".github/readme/desktop-light.webp" alt="Antenna on a desktop, light theme" width="78%">
+  &nbsp;
+  <img src=".github/readme/mobile-light.webp" alt="Antenna on a phone, light theme" width="20%">
+</p>
 
-- 🤖 **AI 驱动**
-  - 智能内容生成
-  - 用户洞察分析
-  - 个性化推荐
-  - 自动标签分类
+<p align="center">
+  <img src=".github/readme/desktop-dark.webp" alt="Antenna on a desktop, dark theme" width="78%">
+</p>
 
-- 🎨 **精美设计**
-  - 响应式布局
-  - 暗色模式支持
-  - 自定义主题
-  - 现代化 UI/UX
 
-- 🚀 **性能优化**
-  - 快速加载
-  - SEO 友好
-  - 缓存优化
-  - 图片自动优化
+## Highlights
 
-## 🛠️ 技术栈
+- Pages and posts are read from a Notion database, so editors can write in Notion
+- The heo theme (and other NotionNext themes in `themes/`) for layout
+- Light and dark styles as provided by the theme
+- Deployed on Vercel
 
-- Next.js - React 框架
-- Notion API - 内容管理
-- Tailwind CSS - 样式框架
-- Vercel - 部署平台
+## Data sources and licences
 
-## 🎯 适用场景
+This repository is a fork of **[NotionNext](https://github.com/tangly1024/NotionNext)** by **tangly1024**, used under the **MIT Licence**. Please keep that attribution. The `LICENSE` file in this repository is the upstream MIT licence. Article content comes from the project’s Notion workspace and remains the copyright of its authors.
 
-- 个人博主
-- 内容创作者
-- 企业营销团队
-- 社交媒体运营
+## Tech stack
 
-## 🚀 快速开始
+- Next.js
+- Notion API (via NotionNext)
+- Tailwind CSS
+- Vercel hosting (`blog.config.js` sets the public link to `https://antenna.incidental.site/`)
 
-1. **克隆项目**
-```bash
-git clone https://github.com/yourusername/antenna
-cd antenna
-```
+## Auto-update
 
-2. **安装依赖**
-```bash
-npm install
-```
+There is no GitHub Actions crawl. New posts appear when Notion content changes and the Next.js app renders them (Vercel serves the live deployment). A push to `main` triggers a Vercel production deploy, so documentation-only changes are proposed on a branch.
 
-3. **配置环境变量**
-```bash
-cp .env.example .env.local
-# 编辑 .env.local 文件，填入必要的配置信息
-```
+## Languages
 
-4. **启动开发服务器**
-```bash
-npm run dev
-```
-
-5. **构建生产版本**
-```bash
-npm run build
-```
-
-## 📝 配置说明
-
-主要配置文件：
-- `blog.config.js` - 博客基础配置
-- `themes/heo/config.js` - 主题相关配置
-
-## 🤝 社区支持
-
-- [Discord 社区](https://discord.gg/9xdyQEv63y)
-- [官方博客](https://Antenna-blog.incidental.site)
-- [使用文档](https://Antenna-blog.incidental.site/docs)
-
-## 📄 许可证
-
-本项目采用 [MIT 许可证](LICENSE)。
-
-## 🙏 鸣谢
-
-特别感谢：
-- [NotionNext](https://github.com/tangly1024/NotionNext) - 本项目的基础框架
-- [tangly1024](https://tangly1024.com) - NotionNext 项目作者
-
-技术支持：
-- [Next.js](https://nextjs.org/)
-- [Notion API](https://developers.notion.com/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [React Share](https://github.com/nygardk/react-share)
-
-## 🔗 相关链接
-
-- [Antenna 官网](https://Antenna.incidental.site)
-- [内容营销工具](https://antenna-mkt.incidental.site/)
-- [社交卡片生成器](https://antenna-share.incidental.site/)
-- [灵感卡片](https://antenna-card.incidental.site/)
-- [NotionNext 官网](https://tangly1024.com)
-- [NotionNext 文档](https://docs.tangly1024.com/article/notion-next-guide)
+The default UI language in `blog.config.js` is Simplified Chinese, with NotionNext’s built-in language options available where configured. This app does not use the ten-locale static dictionary used on the other Incidental AI sites.
