@@ -140,11 +140,6 @@ export default function LazyImage({
           onClick={onClick}
           priority={priority}
         />
-        {priority && (
-          <Head>
-            <link rel='preload' as='image' href={gifVideo.poster} />
-          </Head>
-        )}
       </>
     )
   }

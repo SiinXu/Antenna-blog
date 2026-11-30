@@ -288,10 +288,12 @@ img {
 }
 
 /* GIF -> MP4 swap: behave like the <img> it replaces (img default is fill). */
-:where(video.gif-video) {
+:where(video.gif-video),
+:where(img.gif-video) {
   object-fit: fill;
 }
-.notion-asset-wrapper video.gif-video {
+.notion-asset-wrapper video.gif-video,
+.notion-asset-wrapper img.gif-video {
   width: 100%;
   height: auto !important;
   max-height: 100%;
