@@ -6,7 +6,7 @@
  *  2. 更多说明参考此[文档](https://docs.tangly1024.com/article/Antenna-heo)
  */
 
-import Comment from '@/components/Comment'
+import dynamic from 'next/dynamic'
 import { AdSlot } from '@/components/GoogleAdsense'
 import { HashTag } from '@/components/HeroIcons'
 import LazyImage from '@/components/LazyImage'
@@ -44,6 +44,8 @@ import CONFIG from './config'
 import { Style } from './style'
 import AISummary from '@/components/AISummary'
 import { ArticleLock } from './components/ArticleLock'
+
+const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 
 /**
  * 基础布局 采用上中下布局，移动端使用顶部侧边导航栏

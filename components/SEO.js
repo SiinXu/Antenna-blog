@@ -19,8 +19,6 @@ const SEO = props => {
   let image
   const router = useRouter()
   const meta = getSEOMeta(props, router, useGlobal()?.locale)
-  const webFontUrl = siteConfig('FONT_URL')
-
   // SEO关键词
   const KEYWORDS = siteConfig('KEYWORDS')
   let keywords = meta?.tags || KEYWORDS
@@ -116,33 +114,6 @@ const SEO = props => {
       <meta name='twitter:title' content={title} />
 
       <link rel='icon' href={BLOG_FAVICON} />
-
-      {Array.isArray(webFontUrl) && webFontUrl.length > 0 && (
-        <>
-          <link rel='preconnect' href='https://fonts.googleapis.com' />
-          <link
-            rel='preconnect'
-            href='https://fonts.gstatic.com'
-            crossOrigin='anonymous'
-          />
-          {webFontUrl.map(href => (
-            <link
-              key={href}
-              rel='stylesheet'
-              href={href}
-              media='print'
-              onLoad={e => {
-                e.currentTarget.media = 'all'
-              }}
-            />
-          ))}
-          <noscript>
-            {webFontUrl.map(href => (
-              <link key={href} rel='stylesheet' href={href} />
-            ))}
-          </noscript>
-        </>
-      )}
 
       {COMMENT_WEBMENTION_ENABLE && (
         <>

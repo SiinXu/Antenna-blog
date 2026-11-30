@@ -11,9 +11,12 @@ module.exports = {
   // Site uses FONT_STYLE font-sans; drop unused Bitter / Noto Serif SC
   // (~446KB combined). Keep one weight of Noto Sans SC as a CJK fallback
   // behind PingFang / YaHei, with font-display=swap.
+  // Full family (unicode-range split, many woff2 files) is lazy-loaded after
+  // idle. First paint uses FONT_SUBSET_TEXT only (homepage + chrome + locales).
   FONT_URL: [
     'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300&display=swap'
   ],
+  FONT_SUBSET_TEXT: " !'(),-./0123456789:ABCDEFGHIKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz{|}ÀÖçéêöüğİıŞş—’⃣✨、。あいえおかがくこさしすせそただつてでなにのはまみめらりるれをんアイェオカクグゲコゴサシジスセタッテデトドナバパビピフブペホマムメョラリルロワンー一上下中为主之习了事于互交产享人以们件位低体作你使例供便信個偶免入公共关具典内出击分切列到制刻前力加务助势区升协協博卡及发取可台合后启告和品問回地址場声处复外多天好始字存学完官实客容密察导封尋導工巧已布帮平建开式归录微心您情意感成我战戻手才扫找技持换採接推提搜摘支政数整文新方於日时明是智更替最月有服本术来析果查标格案档検槛標模權次欢此每水沒没注洞流浅深港湾灵点無然片用登的目直相看知码碼社私站章端策签简箱篇籤类索細終結統網繁线结统网美群者联能至航色荐获营落著處表製複要覧角解触訂計記訪許註詳誌語誤読請議计订讨让议讯许论访评试详误请读调谢責購资趋転載輸轉转载输迎近返送逛連道違邮部郵采量錄錯鎖钟链销锁错长開関閱閲關门闭问闻阅降除随隐電需面頁頂項類页顶频题首香验️！，🌏🎉👏",
   // 无衬线字体 例如'"LXGW WenKai"'
   FONT_SANS: [
     // '"LXGW WenKai"',

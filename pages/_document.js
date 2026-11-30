@@ -2,6 +2,16 @@
 import BLOG from '@/blog.config'
 import Document, { Head, Html, Main, NextScript } from 'next/document'
 
+function googleFontSubsetUrl() {
+  const full = Array.isArray(BLOG.FONT_URL) ? BLOG.FONT_URL[0] : BLOG.FONT_URL
+  const text = BLOG.FONT_SUBSET_TEXT
+  if (!full || !text) {
+    return null
+  }
+  const sep = full.includes('?') ? '&' : '?'
+  return `${full}${sep}text=${encodeURIComponent(text)}`
+}
+
 class MyDocument extends Document {
   static async getInitialProps(ctx) {
     const initialProps = await Document.getInitialProps(ctx)
@@ -9,9 +19,32 @@ class MyDocument extends Document {
   }
 
   render() {
+    const subsetUrl = googleFontSubsetUrl()
     return (
       <Html lang={BLOG.LANG}>
         <Head>
+          {subsetUrl && (
+            <>
+              <link rel='preconnect' href='https://fonts.googleapis.com' />
+              <link
+                rel='preconnect'
+                href='https://fonts.gstatic.com'
+                crossOrigin='anonymous'
+              />
+              <link
+                id='font-subset-noto'
+                rel='stylesheet'
+                href={subsetUrl}
+                media='print'
+              />
+              <script
+                dangerouslySetInnerHTML={{
+                  __html:
+                    "(function(){var l=document.getElementById('font-subset-noto');if(!l)return;var r=function(){l.media='all'};l.addEventListener('load',r);if(l.sheet)r();})();"
+                }}
+              />
+            </>
+          )}
           {/* 预加载字体 */}
           {BLOG.FONT_AWESOME && (
             <>

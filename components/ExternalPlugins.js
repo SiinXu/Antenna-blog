@@ -4,12 +4,8 @@ import { isBrowser, loadExternalResource } from '@/lib/utils'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
-import { GlobalStyle } from './GlobalStyle'
-import { initGoogleAdsense } from './GoogleAdsense'
-
 import Head from 'next/head'
 import ExternalScript from './ExternalScript'
-import WebWhiz from './Webwhiz'
 
 /**
  * 各种插件脚本
@@ -67,50 +63,50 @@ const ExternalPlugin = props => {
   const ENABLE_NPROGRSS = siteConfig('ENABLE_NPROGRSS', false)
   const COZE_BOT_ID = siteConfig('COZE_BOT_ID')
 
-  // 自定义样式css和js引入
-  if (isBrowser) {
-    // 初始化AOS动画
-    // 静态导入本地自定义样式
+  const router = useRouter()
+
+  // 自定义样式 css/js：do this in an effect, not during render
+  useEffect(() => {
+    if (!isBrowser) {
+      return
+    }
     loadExternalResource('/css/custom.css', 'css')
     loadExternalResource('/js/custom.js', 'js')
-
-    // 自动添加图片阴影
     if (IMG_SHADOW) {
       loadExternalResource('/css/img-shadow.css', 'css')
     }
-
     if (ANIMATE_CSS_URL) {
       loadExternalResource(ANIMATE_CSS_URL, 'css')
     }
-
-    // 导入外部自定义脚本
     if (CUSTOM_EXTERNAL_JS && CUSTOM_EXTERNAL_JS.length > 0) {
       for (const url of CUSTOM_EXTERNAL_JS) {
-        loadExternalResource(url, 'js')
+        if (url) loadExternalResource(url, 'js')
       }
     }
-
-    // 导入外部自定义样式
     if (CUSTOM_EXTERNAL_CSS && CUSTOM_EXTERNAL_CSS.length > 0) {
       for (const url of CUSTOM_EXTERNAL_CSS) {
-        loadExternalResource(url, 'css')
+        if (url) loadExternalResource(url, 'css')
       }
     }
-  }
+  }, [IMG_SHADOW, ANIMATE_CSS_URL, CUSTOM_EXTERNAL_JS, CUSTOM_EXTERNAL_CSS])
 
-  const router = useRouter()
   useEffect(() => {
-    // 异步渲染谷歌广告
+    let adsTimer
+    let urlTimer
     if (ADSENSE_GOOGLE_ID) {
-      setTimeout(() => {
-        initGoogleAdsense(ADSENSE_GOOGLE_ID)
+      adsTimer = setTimeout(() => {
+        import('./GoogleAdsense').then(m =>
+          m.initGoogleAdsense(ADSENSE_GOOGLE_ID)
+        )
       }, 3000)
     }
-
-    setTimeout(() => {
-      // 映射url
+    urlTimer = setTimeout(() => {
       convertInnerUrl(props?.allNavPages)
     }, 500)
+    return () => {
+      clearTimeout(adsTimer)
+      clearTimeout(urlTimer)
+    }
   }, [router])
 
   useEffect(() => {
@@ -125,8 +121,7 @@ const ExternalPlugin = props => {
 
   return (
     <>
-      {/* 全局样式嵌入 */}
-      <GlobalStyle />
+      {/* GlobalStyle is mounted from _app so it still applies if plugins are deferred */}
       {MOUSE_FOLLOW && <MouseFollow />}
       {THEME_SWITCH && <ThemeSwitch />}
       {DEBUG && <DebugPanel />}
@@ -440,6 +435,9 @@ const LA51 = dynamic(() => import('@/components/LA51'), {
   ssr: false
 })
 const TianliGPT = dynamic(() => import('@/components/TianliGPT'), {
+  ssr: false
+})
+const WebWhiz = dynamic(() => import('@/components/Webwhiz'), {
   ssr: false
 })
 
