@@ -138,7 +138,6 @@ function TagsGroupBar() {
                   'tags-group-icon w-28 h-28 rounded-3xl flex items-center justify-center text-white text-lg font-bold shadow-md overflow-hidden'
                 }>
                 <LazyImage
-                  priority={true}
                   src={g.img_1}
                   title={g.title_1}
                   className='w-full h-full object-cover'
@@ -150,7 +149,6 @@ function TagsGroupBar() {
                   'tags-group-icon mt-5 w-28 h-28 rounded-3xl flex items-center justify-center text-white text-lg font-bold shadow-md overflow-hidden'
                 }>
                 <LazyImage
-                  priority={true}
                   src={g.img_2}
                   title={g.title_2}
                   className='w-full h-full object-cover'
