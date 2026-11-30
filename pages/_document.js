@@ -43,9 +43,6 @@ class MyDocument extends Document {
                     "(function(){var l=document.getElementById('font-subset-noto');if(!l)return;var r=function(){l.media='all'};l.addEventListener('load',r);if(l.sheet)r();})();"
                 }}
               />
-              <noscript>
-                <link rel='stylesheet' href={subsetUrl} />
-              </noscript>
             </>
           )}
           {/* 预加载字体 */}
